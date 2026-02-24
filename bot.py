@@ -141,11 +141,7 @@ def process_message(user_id, text):
         if user_id not in user_links:
             send_msg(user_id, "У вас нет ссылок.")
             return
-
-        try:
-            idx = int(text_low.split()[1]) - 1
-            url = list(user_links[user_id].keys())[idx]
-            del user_links[user_id][url]
+            
 # ------------------ Главный цикл ------------------
 for event in longpoll.listen():
     if event.type == VkEventType.MESSAGE_NEW and event.to_me:

@@ -8,7 +8,7 @@ import threading
 
 # ------------------ Настройки ------------------
 TOKEN = "vk1.a.wX-tj-hm4FwEHdxnarhH5C53AieU10o7wp_MCKVlBSahJAtH_-yt0HZPIE10Homv1bLq8I-Y-gPW8yCY3lu9fO642aZY62ItDdB_Hep454bdpUaQHZUByGR7llVeQgJanpophCCmmgRNFP7U6_KfWl0fbrcBcWFS3Qp-eSITMKbyKxNJPxdop3ycgNUj2WVzB9lEeKH1Hhr9BVstQdVxOg"
-SELF_PING_URL = "https://leobot-vfpb.onrender.com"  # <-- сюда вставь URL хостинга для автопинга
+SELF_PING_URL = "https://leobot-1.onrender.com"  # <-- сюда вставь URL хостинга для автопинга
 
 # ------------------ VK Инициализация ------------------
 vk = vk_api.VkApi(token=TOKEN)

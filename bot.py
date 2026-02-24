@@ -142,7 +142,3 @@ def process_message(user_id, text):
             send_msg(user_id, "У вас нет ссылок.")
             return
             
-# ------------------ Главный цикл ------------------
-for event in longpoll.listen():
-    if event.type == VkEventType.MESSAGE_NEW and event.to_me:
-        process_message(event.user_id, event.text)

@@ -8,6 +8,7 @@ import threading
 
 # ------------------ Настройки ------------------
 TOKEN = "vk1.a.wX-tj-hm4FwEHdxnarhH5C53AieU10o7wp_MCKVlBSahJAtH_-yt0HZPIE10Homv1bLq8I-Y-gPW8yCY3lu9fO642aZY62ItDdB_Hep454bdpUaQHZUByGR7llVeQgJanpophCCmmgRNFP7U6_KfWl0fbrcBcWFS3Qp-eSITMKbyKxNJPxdop3ycgNUj2WVzB9lEeKH1Hhr9BVstQdVxOg"
+SELF_PING_URL = "https://leobot-vfpb.onrender.com"  # <-- сюда вставь URL хостинга для автопинга
 
 # ------------------ VK Инициализация ------------------
 vk = vk_api.VkApi(token=TOKEN)
@@ -66,6 +67,16 @@ def monitor():
                     send_msg(user_id, f"🔔 Новое сообщение!\n{url}")
 
         time.sleep(60)  # проверка форума каждые 60 секунд
+
+# ------------------ Автопинг для бесплатного хостинга ------------------
+def autoping():
+    while True:
+        try:
+            requests.get(SELF_PING_URL, timeout=10)
+            print("✅ Автопинг прошёл успешно")
+        except:
+            print("⚠ Не удалось выполнить автопинг")
+        time.sleep(600)  # каждые 10 минут
 
 # ------------------ Запуск потоков ------------------
 threading.Thread(target=monitor, daemon=True).start()
